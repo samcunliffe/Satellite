@@ -19,7 +19,8 @@ from satellite._tables import Tables
 from satellite._settings import EnvVar
 from satellite._utils import call_every_n_seconds
 
-REPO_URL = "https://github.com/SAFEHR-data/emap"
+# REPO_URL = "https://github.com/SAFEHR-data/emap"
+REPO_URL = "https://github.com/samcunliffe/emap"
 
 star = DatabaseSchema(
     name=EnvVar("STAR_SCHEMA_NAME").or_default(),
@@ -81,7 +82,6 @@ def continuously_insert(max_num_rows: int) -> None:
     def insert() -> None:
         star.update_num_rows_in_tables()
         for table in star.tables.topologically_sorted():
-
             if table.n_rows < max_num_rows:
                 star.insert(table.fake_row())
 
